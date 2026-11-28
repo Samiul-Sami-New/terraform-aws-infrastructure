@@ -1,0 +1,3 @@
+# Copy to backend.hcl and set the bucket name printed by `terraform -chdir=bootstrap output state_bucket`.
+bucket = "terraform-aws-infra-state-xxxxxxxx"
+region = "us-east-1"
