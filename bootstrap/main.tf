@@ -2,6 +2,8 @@
 # This folder keeps its own small local state (chicken-and-egg: the bucket must exist before any backend can use it).
 
 terraform {
+  required_version = ">= 1.10"
+
   required_providers {
     aws = {
       source  = "hashicorp/aws"

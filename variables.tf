@@ -11,12 +11,6 @@ variable "environment" {
   default     = "Test"
 }
 
-variable "project_name" {
-  description = "Name of the Terraform project"
-  type        = string
-  default     = "terraform-demo"
-}
-
 variable "vpc_cidr" {
   description = "CIDR block for the VPC"
   type        = string
