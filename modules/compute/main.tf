@@ -61,6 +61,11 @@ resource "aws_instance" "web" {
 
   iam_instance_profile = aws_iam_instance_profile.ec2_ssm.name
 
+  # IMDSv2 only (already set on the instance; kept in code so it cannot drift)
+  metadata_options {
+    http_tokens = "required"
+  }
+
   user_data_replace_on_change = false
 
   user_data = <<-EOF

@@ -11,3 +11,6 @@ override.tf
 override.tf.json
 *_override.tf
 *_override.tf.json
+
+# Backend settings (bucket name) stay local
+backend.hcl
