@@ -1,4 +1,3 @@
-
 # AWS Account ID
 output "aws_account_id" {
   description = "AWS account ID"
@@ -14,77 +13,77 @@ output "aws_region" {
 # VPC ID
 output "vpc_id" {
   description = "ID of the main VPC"
-  value       = aws_vpc.main.id
+  value       = module.network.vpc_id
 }
 
 # VPC CIDR
 output "vpc_cidr" {
   description = "CIDR block of the main VPC"
-  value       = aws_vpc.main.cidr_block
+  value       = module.network.vpc_cidr
 }
 
 # Public Subnet ID
 output "public_subnet_id" {
   description = "ID of the public subnet"
-  value       = aws_subnet.public.id
+  value       = module.network.public_subnet_id
 }
 
 # Private Subnet ID
 output "private_subnet_id" {
   description = "ID of the private subnet"
-  value       = aws_subnet.private.id
+  value       = module.network.private_subnet_id
 }
 
 # Internet Gateway ID
 output "internet_gateway_id" {
   description = "ID of the Internet Gateway"
-  value       = aws_internet_gateway.main.id
+  value       = module.network.internet_gateway_id
 }
 
 # Public Route Table ID
 output "public_route_table_id" {
   description = "ID of the public route table"
-  value       = aws_route_table.public.id
+  value       = module.network.public_route_table_id
 }
 
 # Private Route Table ID
 output "private_route_table_id" {
   description = "ID of the private route table"
-  value       = aws_route_table.private.id
+  value       = module.network.private_route_table_id
 }
 
 # Security Group ID
 output "security_group_id" {
   description = "ID of the web security group"
-  value       = aws_security_group.web.id
+  value       = module.security.security_group_id
 }
 
 # EC2 Instance ID
 output "ec2_instance_id" {
   description = "ID of the web server EC2 instance"
-  value       = aws_instance.web.id
+  value       = module.compute.instance_id
 }
 
 # EC2 Private IP
 output "ec2_private_ip" {
   description = "Private IP address of the EC2 instance"
-  value       = aws_instance.web.private_ip
+  value       = module.compute.private_ip
 }
 
 # EC2 Public IP
 output "ec2_public_ip" {
   description = "Public IP address of the EC2 instance, if assigned"
-  value       = aws_instance.web.public_ip
+  value       = module.compute.public_ip
 }
 
 # IAM Role Name
 output "ec2_iam_role_name" {
   description = "IAM role attached to the EC2 instance"
-  value       = aws_iam_role.ec2_ssm.name
+  value       = module.compute.iam_role_name
 }
 
 # IAM Instance Profile
 output "ec2_instance_profile" {
   description = "IAM instance profile attached to EC2"
-  value       = aws_iam_instance_profile.ec2_ssm.name
+  value       = module.compute.instance_profile_name
 }

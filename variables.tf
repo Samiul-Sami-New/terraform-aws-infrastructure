@@ -46,3 +46,9 @@ variable "instance_type" {
   type        = string
   default     = "t3.micro"
 }
+
+variable "ami_id" {
+  description = "Pinned AMI ID for the EC2 instance. Changing it replaces the instance."
+  type        = string
+  default     = "ami-03c3da4cfa8e8943a"
+}
